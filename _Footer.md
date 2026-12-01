@@ -1,0 +1,1 @@
+Independent community project, not affiliated with or endorsed by the OWASP Foundation or PCI Security Standards Council. Not an ASVS verification. Code licensed under [Apache-2.0](https://github.com/itssaeedyari/mcp-server-asvs-security-assistant/blob/main/LICENSE); bundled OWASP ASVS content © OWASP Foundation, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

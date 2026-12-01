@@ -1,1 +1,33 @@
-Welcome to the mcp-server-asvs-security-assistant wiki!
+# ASVS Security Assistant: MCP server
+
+An independent, community-maintained [MCP](https://modelcontextprotocol.io) server that brings the **OWASP Application Security Verification Standard (ASVS) 5.0.0** into your AI assistant. Ask which security requirements apply to what you are building, search all 345 requirements in plain language, get a checklist for the ASVS level your application needs, and check code, HTTP headers, nginx configuration and whole projects against the standard. It works with any MCP client, such as Claude Desktop, Cursor, VS Code and Claude Code, and it runs offline as soon as it is installed.
+
+> **⚠️ Disclaimer & Legal Notice**
+>
+> * **Experimental Release:** This tool is released as an **experimental, community-maintained open-source project**. It is provided *"as-is"* without warranties of any kind and is under active development.
+> * **ASVS Content:** The bundled OWASP ASVS 5.0.0 file is © OWASP Foundation and licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). It is distributed unmodified; see [NOTICE](https://github.com/itssaeedyari/mcp-server-asvs-security-assistant/blob/main/NOTICE).
+> * **No Official Affiliation:** This project is an independent developer utility and is **not** affiliated with, endorsed, sponsored, or certified by the OWASP Foundation or PCI Security Standards Council. OWASP is a registered trademark of the OWASP Foundation, Inc. *PCI DSS* and *PCI Security Standards Council* are registered trademarks of PCI Security Standards Council, LLC.
+> * **PCI DSS Mapping:** The PCI DSS v4.0.1 mapping is a community mapping of requirement IDs. It contains no PCI SSC text and does not mean that meeting an ASVS requirement satisfies a PCI DSS requirement.
+> * **Not a Verification:** Results support application security work. They are not an ASVS verification or certification, and they do not replace a security review by qualified people.
+
+## Start here
+
+| If you want to... | Read |
+|---|---|
+| Install it (one line in your client config) | [Installation](Installation) |
+| Use it from Claude Desktop, Cursor, VS Code, Claude Code or Docker | [Connecting Clients](Connecting-Clients) |
+| Know what each tool does and how to ask for it | [Tools Reference](Tools-Reference) |
+| See every check the scanners run, with its ASVS requirement and CWE | [Scanner Rules](Scanner-Rules) |
+| Use it together with the PCI DSS compliance assistant | [Working with PCI DSS](Working-with-PCI-DSS) |
+| Understand the architecture, search and security model | [How It Works](How-It-Works) |
+| Fix a problem or find a quick answer | [Troubleshooting and FAQ](Troubleshooting-and-FAQ) |
+| See what is planned next | [Roadmap](Roadmap) |
+| Report a bug, suggest a rule or send a pull request | [Contributing](Contributing) |
+
+## At a glance
+
+- **7 read-only tools, 2 resources, 2 prompts:** requirement lookup and search, level checklists, a PCI DSS mapping, and static checks for code, HTTP headers, nginx configuration and whole project folders.
+- **All 345 ASVS 5.0.0 requirements**, bundled from OWASP's official file and verified by checksum. Nothing to download or build.
+- **Every finding names its ASVS requirement, level and CWE**, plus the related PCI DSS requirements where the mapping has them.
+- **Offline and read-only:** no network calls, no file writes. Secrets and card numbers are masked in every result.
+- **Licenses:** code under Apache-2.0; the bundled ASVS file stays © OWASP Foundation under CC BY-SA 4.0. See the [repository](https://github.com/itssaeedyari/mcp-server-asvs-security-assistant), the [releases](https://github.com/itssaeedyari/mcp-server-asvs-security-assistant/releases), the [PyPI package](https://pypi.org/project/mcp-server-asvs-security-assistant/) and the [issue tracker](https://github.com/itssaeedyari/mcp-server-asvs-security-assistant/issues).
