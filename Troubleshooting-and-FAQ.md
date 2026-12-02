@@ -39,10 +39,10 @@ No. Add it if your application handles payment card data; see [Working with PCI 
 Python, JavaScript/TypeScript, Java, PHP, Go, Ruby and C#. Some rules are language-specific; others, such as secrets and TLS verification, apply to every language, including config files.
 
 **Why is the version 0.x?**
-The tool names and finding fields may still change after the first real-world use. 1.0 follows once they settle; see the [Roadmap](Roadmap).
+The tool names and finding fields may still change after the first real-world use. 1.0 follows once they settle.
 
 **Can I run the scanners in CI?**
-Not directly yet: they are exposed as MCP tools. SARIF output for GitHub code scanning is on the [Roadmap](Roadmap).
+Not directly: they are exposed as MCP tools.
 
 **Can I reuse the ASVS text from this project?**
 The bundled ASVS file is © OWASP Foundation under CC BY-SA 4.0: credit OWASP, link the license and share changes under the same license. The code is Apache-2.0.
