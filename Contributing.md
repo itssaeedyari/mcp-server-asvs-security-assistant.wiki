@@ -36,7 +36,7 @@ uv run pytest
 
 ## Adding a scanner rule, in short
 
-Most code rules are one `Rule(...)` entry in `src/asvs_mcp/scanners/code_scanner.py`: a regex, severity, ASVS ID, CWE, fixed description and remediation. Add a line that must trigger it to `test_rule_fires` and a safe form to `test_safe_code_is_quiet`, and update the rule tables in the README. The full steps are in CONTRIBUTING.md.
+Most code rules are one `Rule(...)` entry in `src/asvs_mcp/scanners/code_scanner.py`: a regex, severity, ASVS ID, CWE, fixed description and remediation. Add a line that must trigger it to `test_rule_fires` and a safe form to `test_safe_code_is_quiet`, and update the rule tables on the [Scanner Rules](Scanner-Rules) page. The full steps are in CONTRIBUTING.md.
 
 ## Changing the PCI DSS mapping, in short
 

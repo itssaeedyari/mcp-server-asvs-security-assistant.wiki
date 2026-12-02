@@ -1,6 +1,6 @@
 # Scanner Rules
 
-Every check the scanners run, with its OWASP ASVS 5.0.0 requirement and CWE. The tables mirror the [README](https://github.com/itssaeedyari/mcp-server-asvs-security-assistant#scanner-rules).
+Every check the scanners run, with its OWASP ASVS 5.0.0 requirement and CWE.
 
 The scanners are line-based heuristics: fast, offline and language-agnostic, but blind to data flow. Treat findings as leads for review, not proof, and expect the occasional false positive in code that defines security primitives (for example a crypto library).
 
