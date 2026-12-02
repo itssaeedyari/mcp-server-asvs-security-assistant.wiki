@@ -32,7 +32,7 @@ docker run -i --rm --network none --read-only --cap-drop ALL --security-opt no-n
   ghcr.io/itssaeedyari/mcp-server-asvs-security-assistant:latest
 ```
 
-The container needs no network and no write access. The volume is only needed for `audit_directory`: mount the project read-only and ask the assistant to audit `/workspace`. Pin a version tag such as `:0.1.0` instead of `:latest` if you prefer.
+The container needs no network and no write access. The volume is only needed for `audit_directory`: mount the project read-only and ask the assistant to audit `/workspace`. Pin a version tag such as `:0.1.1` instead of `:latest` if you prefer.
 
 ## From source
 
@@ -49,7 +49,7 @@ In a client config, use `"command": "uv", "args": ["run", "--directory", "/ABSOL
 
 ## Updating
 
-- **uvx** caches the package. To get a new release, run `uvx mcp-server-asvs-security-assistant@latest` once, or pin a version in your client config: `"args": ["mcp-server-asvs-security-assistant@0.1.0"]`.
+- **uvx** caches the package. To get a new release, run `uvx mcp-server-asvs-security-assistant@latest` once, or pin a version in your client config: `"args": ["mcp-server-asvs-security-assistant@0.1.1"]`.
 - **pip:** `pip install --upgrade mcp-server-asvs-security-assistant`.
 - **Docker:** `docker pull ghcr.io/itssaeedyari/mcp-server-asvs-security-assistant:latest`, or change the pinned tag.
 

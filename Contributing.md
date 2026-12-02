@@ -2,7 +2,7 @@
 
 Contributions are welcome: bug reports, new scanner rules, better mappings and documentation fixes.
 
-- **Guide:** [CONTRIBUTING.md](https://github.com/itssaeedyari/mcp-server-asvs-security-assistant/blob/develop/CONTRIBUTING.md) covers the content rules, the workflow, setup, the checks to run, how to add a scanner rule and how to change the PCI DSS mapping.
+- **Guide:** [CONTRIBUTING.md](https://github.com/itssaeedyari/mcp-server-asvs-security-assistant/blob/develop/CONTRIBUTING.md) covers the content rules, the workflow, setup, the checks to run, how to add a scanner rule, how to change the PCI DSS mapping and when to re-render the demo GIF.
 - **Issues:** use the [bug report or feature request](https://github.com/itssaeedyari/mcp-server-asvs-security-assistant/issues/new/choose) forms.
 - **Pull requests:** the template includes the checklist your change must pass.
 
@@ -41,3 +41,7 @@ Most code rules are one `Rule(...)` entry in `src/asvs_mcp/scanners/code_scanner
 ## Changing the PCI DSS mapping, in short
 
 Edit `src/asvs_mcp/data/pci_dss_mapping.json`: IDs only, plus a short note in your own words where the standards conflict. Explain each change in the pull request; `tests/test_pci_mapping.py` checks every ID.
+
+## Updating the demo GIF
+
+If a change alters what the README's quick tour shows (scanner findings, tool counts, setup commands), re-render `docs/demo.gif` with `uv run python scripts/make_demo_gif.py` and commit it. It needs the DejaVu Sans Mono font. The tool results in it are real calls, and it shows only IDs, levels, CWEs, counts and the project's own finding text, never requirement text from the standard.
