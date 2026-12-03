@@ -32,7 +32,7 @@ docker run -i --rm --network none --read-only --cap-drop ALL --security-opt no-n
   ghcr.io/itssaeedyari/mcp-server-asvs-security-assistant:latest
 ```
 
-The container needs no network and no write access. The volume is only needed for `audit_directory`: mount the project read-only and ask the assistant to audit `/workspace`. Pin a version tag such as `:0.1.1` instead of `:latest` if you prefer.
+The container needs no network and no write access. The volume is only needed for `audit_directory`: mount the project read-only and ask the assistant to audit `/workspace`. Pin a version tag such as `:0.2.0` instead of `:latest` if you prefer.
 
 ## From source
 
@@ -49,8 +49,10 @@ In a client config, use `"command": "uv", "args": ["run", "--directory", "/ABSOL
 
 ## Updating
 
-- **uvx** caches the package. To get a new release, run `uvx mcp-server-asvs-security-assistant@latest` once, or pin a version in your client config: `"args": ["mcp-server-asvs-security-assistant@0.1.1"]`.
+- **uvx** caches the package. To get a new release, run `uvx mcp-server-asvs-security-assistant@latest` once, or pin a version in your client config: `"args": ["mcp-server-asvs-security-assistant@0.2.0"]`.
 - **pip:** `pip install --upgrade mcp-server-asvs-security-assistant`.
 - **Docker:** `docker pull ghcr.io/itssaeedyari/mcp-server-asvs-security-assistant:latest`, or change the pinned tag.
 
 Then restart your client so it starts the new version. Release notes are on the [releases page](https://github.com/itssaeedyari/mcp-server-asvs-security-assistant/releases).
+
+Version 0.2.0 changed the form of every returned ID and the results of search and the scan tools. If you only talk to the server through an AI assistant, there is nothing to do. If your code or prompts read tool results, follow [Upgrading](https://github.com/itssaeedyari/mcp-server-asvs-security-assistant/blob/main/CHANGELOG.md#upgrading) in the changelog. If you also use the PCI DSS compliance assistant, update both servers; see [Working with PCI DSS](Working-with-PCI-DSS).

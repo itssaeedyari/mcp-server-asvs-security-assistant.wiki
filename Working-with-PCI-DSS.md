@@ -23,13 +23,14 @@ Build the PCI DSS dataset once (see its [Quickstart](https://github.com/itssaeed
 }
 ```
 
-The links between the servers need PCI DSS compliance assistant v1.1.0 or later.
+Use version 0.2.0 or later of this server with PCI DSS compliance assistant v2.0.0 or later. From these versions on both servers return the same canonical IDs. Update both together: version 0.1.x of this server does not accept a canonical ID as input. Version 0.1.x works with v1.1.0 to v1.2.0.
 
 ## How they link
 
-- **Shared IDs.** This server's requirements, checklists and findings carry `pci_dss_ids`; the PCI DSS assistant's findings carry `asvs_requirement_ids`. The model looks each standard's IDs up on the other server.
+- **Shared IDs.** Both servers write an ID in one canonical form, such as `ASVS-5.0.0:V1.2.4` and `PCI-DSS-4.0.1:6.2.4`, and both accept the short form (`V1.2.4`, `6.2.4`) as input. This server's requirements carry `pci_dss_ids`, its checklists show the PCI DSS IDs, and its scan findings carry `pci` (`pci_dss_ids` with `detail=true`). The PCI DSS assistant's scan findings carry `asvs` (`asvs_requirement_ids` with `detail=true`). The model looks each standard's IDs up on the other server: `get_asvs_requirement` here, `get_requirement_details` there. With `brief=true`, `get_requirement_details` returns only what a control requires and when it applies.
+- **The same result shapes.** `search_pci_controls` returns `{"matches":[{"id","title","score"}],"total":n}`, like `search_asvs_requirements`. The PCI DSS assistant's scanners also return short findings by default and the full report with `detail=true`.
 - **One mapping, both directions.** `get_pci_dss_mapping` answers "which ASVS requirements help with PCI DSS 6.2.4?" and "which PCI DSS requirements does V9.1.1 relate to?".
-- **One review.** `unified_compliance_review_prompt` runs both servers' `audit_directory` on the same folder and merges findings that share a file and line, so a SQL injection appears once with both `6.2.4` and `V1.2.4`. It keeps what only one server finds (card numbers and track data from PCI DSS; deserialization or JWT checks from ASVS) and reports one table with PCI DSS, ASVS and CWE columns. Without the PCI DSS assistant it runs the ASVS part and lists PCI DSS IDs without their text.
+- **One review.** `unified_compliance_review_prompt` runs both servers' `audit_directory` on the same folder and merges findings that share a file and line, so a SQL injection appears once with both `PCI-DSS-4.0.1:6.2.4` and `ASVS-5.0.0:V1.2.4`. It asks both servers for the full report (`detail=true`). It keeps what only one server finds (card numbers and track data from PCI DSS; deserialization or JWT checks from ASVS) and reports one table with PCI DSS, ASVS and CWE columns. Without the PCI DSS assistant it runs the ASVS part and lists PCI DSS IDs without their text.
 
 ## The mapping
 
@@ -37,7 +38,7 @@ The links between the servers need PCI DSS compliance assistant v1.1.0 or later.
 
 ## Where the standards disagree
 
-For systems in PCI DSS scope, the PCI DSS rule applies; document the ASVS deviation.
+For systems in PCI DSS scope, the PCI DSS rule applies; document the ASVS deviation. The table uses short IDs; results carry them in canonical form (`PCI-DSS-4.0.1:8.3.6`, `ASVS-5.0.0:V6.2.1`).
 
 | PCI DSS | Kind | ASVS | How to meet both |
 |---|---|---|---|

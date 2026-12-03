@@ -2,6 +2,8 @@
 
 Every check the scanners run, with its OWASP ASVS 5.0.0 requirement and CWE.
 
+The tables use short IDs. In a result the same ID is canonical: `V1.2.4` is returned as `ASVS-5.0.0:V1.2.4`.
+
 The scanners are line-based heuristics: fast, offline and language-agnostic, but blind to data flow. Treat findings as leads for review, not proof, and expect the occasional false positive in code that defines security primitives (for example a crypto library).
 
 **Code** (`scan_code_for_security_issues`, and source and config files in `audit_directory`):
@@ -71,6 +73,8 @@ Examples from the test suite. Each rule has a test that triggers it and one that
 Lines that are only comments are skipped, except by the secrets check: secrets are often left in comments.
 
 ## Severity
+
+A scan lists its findings most severe first. The default result does not name the severity; `detail=true` adds it to each finding, with the description, the fix and the quoted line.
 
 | Severity | Meaning |
 |---|---|

@@ -28,6 +28,8 @@ The diagram shows version 0.2.0. Earlier versions have 7 tools and no CWE, NIST 
 - **Unmodified:** a test checks its SHA-256, so the file in the package is byte for byte OWASP's. A few Markdown escapes in the official text (such as `\__Host-`) are cleaned up only when a requirement is displayed.
 - **License:** the file keeps its own license, CC BY-SA 4.0 (© OWASP Foundation). The rest of the project is Apache-2.0.
 - **Levels:** each requirement records the level where it first applies; level 2 includes level 1, and level 3 includes everything.
+- **IDs:** since 0.2.0 every ID a tool returns is canonical: it names its standard and version, as in `ASVS-5.0.0:V6.2.1` and `PCI-DSS-4.0.1:8.3.6`. The bundled files hold short IDs, and the server adds the prefix when it loads them. Tools accept the short form and the canonical form, in any letter case. An ID that names another version, such as `ASVS-4.0.3:V2.1.1`, is refused, because the same number can be a different requirement there.
+- **Exact citations:** every tool description ends with a rule for the assistant: cite the `id` exactly as returned, and never shorten, reformat or guess one. The server instructions also tell it to repeat a number, length or period exactly as a requirement states it and never to convert it into another unit.
 
 ## Mappings
 
@@ -46,7 +48,11 @@ Since 0.2.0 every requirement record shows what it maps to. Mapped means "helps 
 
 ## Search
 
-`search_asvs_requirements` ranks requirements with BM25 over the requirement text, its section and chapter names, which count extra, and (since 0.2.0) its CWE ID. Light stemming lets *store*, *stored* and *storing* match. Common acronyms that ASVS spells out (XSS, SQLi, SSTI, JWT, CSP, SRI, MFA, OTP, DoS, PII) are expanded with the words the standard uses; the expansion counts half, so it cannot outweigh what you typed. A query that is an ID puts that requirement and its children first.
+`search_asvs_requirements` first looks for an ID in the query (since 0.2.0). A requirement ID, a CWE ID, or a section or chapter ID is looked up in memory and returned with score 1.0, without ranking.
+
+Any other query is ranked with BM25 over the requirement text, its section and chapter names, which count extra, and (since 0.2.0) its CWE ID. Light stemming lets *store*, *stored* and *storing* match. Common acronyms that ASVS spells out (XSS, SQLi, SSTI, JWT, CSP, SRI, MFA, OTP, DoS, PII) are expanded with the words the standard uses; the expansion counts half, so it cannot outweigh what you typed.
+
+Since 0.2.0 each score is divided by the best one, and matches under 0.45 are dropped. The result is one line of compact JSON with the `id`, a short `title` and the `score` of the best matches (3 by default, 50 at most), and `total`, the number of requirements that matched. Repeated searches are answered from an in-memory cache.
 
 ## The scanners
 
@@ -55,6 +61,8 @@ Since 0.2.0 every requirement record shows what it maps to. Mapped means "helps 
 - **Repository** (`audit_directory`): walks the folder, routes each file to the right scanner and groups the findings.
 
 Every finding takes its ASVS level from the bundled standard, and its PCI DSS IDs and (since 0.2.0) HIPAA citations from the community mappings.
+
+Since 0.2.0 a scan tool returns a short result by default, as one line of compact JSON: the line, the ASVS requirement, its PCI DSS IDs and the CWE of each finding. `audit_directory` returns one entry per requirement and CWE, with a count and the files and lines. No line of the scanned input is quoted; `audit_directory` names file paths, wrapped in `<scanned_artifact>` tags. With `detail=true` a tool returns the full report: severity, level, description, fix, HIPAA citations and the quoted evidence.
 
 ## Security model
 
