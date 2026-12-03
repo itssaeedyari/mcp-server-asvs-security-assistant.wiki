@@ -25,11 +25,11 @@ You can also open it from Settings > Developer > Edit Config.
 }
 ```
 
-Quit Claude Desktop completely and reopen it. `asvs` should appear with 7 tools.
+Quit Claude Desktop completely and reopen it. `asvs` should appear with 11 tools (7 before version 0.2.0).
 
 ## Cursor
 
-Use `~/.cursor/mcp.json` for all projects, or `.cursor/mcp.json` inside one project. The content is the same as for Claude Desktop. Then open Cursor Settings, find the MCP section, check that `asvs` is enabled with 7 tools, and use the chat in **Agent** mode.
+Use `~/.cursor/mcp.json` for all projects, or `.cursor/mcp.json` inside one project. The content is the same as for Claude Desktop. Then open Cursor Settings, find the MCP section, check that `asvs` is enabled with 11 tools (7 before version 0.2.0), and use the chat in **Agent** mode.
 
 ## VS Code
 

@@ -6,16 +6,21 @@
 flowchart LR
     subgraph package["asvs-mcp: read-only, offline"]
         csv[("ASVS 5.0.0 CSV<br/>bundled, CC BY-SA 4.0")] --> asvs["asvs.py<br/>lookups + BM25 search"]
+        own[("OWASP CWE + NIST mapping files<br/>bundled, CC BY-SA 4.0")] --> asvs
         map[("pci_dss_mapping.json<br/>IDs only")] --> pci["pci_dss.py<br/>PCI DSS mapping"]
-        tools["server.py<br/>7 tools, 2 resources, 2 prompts"] --> asvs
+        hmap[("hipaa_mapping.json<br/>citations + IDs")] --> hipaa["hipaa.py<br/>HIPAA mapping"]
+        tools["server.py<br/>11 tools, 2 resources, 2 prompts"] --> asvs
         tools --> pci
+        tools --> hipaa
         tools --> scanners["scanners/<br/>code, web headers + nginx,<br/>repository"]
         scanners --> asvs
-        tools --> security["security.py<br/>input caps, masking,<br/>untrusted tags, audit log"]
+        tools --> security["security.py<br/>input caps, rate limit, masking,<br/>untrusted tags, audit log"]
     end
     client["MCP client"] <-- "stdio" --> tools
     client <-. "stdio, optional" .-> pcisrv["PCI DSS compliance<br/>assistant (separate server)"]
 ```
+
+The diagram shows version 0.2.0. Earlier versions have 7 tools and no CWE, NIST or HIPAA mappings and no rate limit.
 
 ## The bundled standard
 
@@ -24,9 +29,24 @@ flowchart LR
 - **License:** the file keeps its own license, CC BY-SA 4.0 (© OWASP Foundation). The rest of the project is Apache-2.0.
 - **Levels:** each requirement records the level where it first applies; level 2 includes level 1, and level 3 includes everything.
 
+## Mappings
+
+Since 0.2.0 every requirement record shows what it maps to. Mapped means "helps with", never "satisfies".
+
+| Mapping | Source | Covers |
+|---|---|---|
+| CWE | Official: OWASP's own [mapping files](https://github.com/OWASP/ASVS/tree/v5.0.0_release/5.0/mappings), bundled unmodified and checked by checksum | 204 of the 345 requirements |
+| NIST SP 800-63B (revision 3) | Official: the same OWASP mapping files | 32 authentication and session requirements |
+| PCI DSS v4.0.1 | Community mapping by this project, requirement IDs only | 61 PCI DSS requirements |
+| HIPAA Security Rule | Community mapping by this project. Every citation was checked against 45 CFR 164.308 and 164.312, every link against the ASVS 5.0.0 text, and tests check that every ID exists. No auditor or lawyer has reviewed it | 20 safeguards, 68 requirements |
+
+- **CWE and NIST.** OWASP wrote these mappings for the 5.0 pre-release and took them out of the standard before 5.0.0, keeping exports keyed by the pre-release IDs. The server joins them to 5.0.0 IDs at startup through OWASP's own ID mapping file, so nothing derived is stored. Requirements that are new in 5.0.0 have no CWE or NIST section. The NIST sections are those of SP 800-63B revision 3.
+- **HIPAA.** The mapping covers the technical safeguards and the administrative safeguards an application can enforce. Physical and organizational safeguards are not mapped, and the Privacy and Breach Notification Rules belong to the [privacy compliance assistant](https://github.com/itssaeedyari/mcp-server-privacy-compliance-assistant).
+- **PCI DSS.** See [Working with PCI DSS](Working-with-PCI-DSS).
+
 ## Search
 
-`search_asvs_requirements` ranks requirements with BM25 over the requirement text and its section and chapter names, which count extra. Light stemming lets *store*, *stored* and *storing* match. Common acronyms that ASVS spells out (XSS, SQLi, SSTI, JWT, CSP, SRI, MFA, OTP, DoS, PII) are expanded with the words the standard uses; the expansion counts half, so it cannot outweigh what you typed. A query that is an ID puts that requirement and its children first.
+`search_asvs_requirements` ranks requirements with BM25 over the requirement text, its section and chapter names, which count extra, and (since 0.2.0) its CWE ID. Light stemming lets *store*, *stored* and *storing* match. Common acronyms that ASVS spells out (XSS, SQLi, SSTI, JWT, CSP, SRI, MFA, OTP, DoS, PII) are expanded with the words the standard uses; the expansion counts half, so it cannot outweigh what you typed. A query that is an ID puts that requirement and its children first.
 
 ## The scanners
 
@@ -34,12 +54,13 @@ flowchart LR
 - **Web** (`audit_http_security_headers`): parses raw response headers, or collects the headers an nginx config adds and runs the same header checks, plus nginx-specific TLS, redirect, `server_tokens` and `autoindex` checks.
 - **Repository** (`audit_directory`): walks the folder, routes each file to the right scanner and groups the findings.
 
-Every finding takes its ASVS level from the bundled standard and its PCI DSS IDs from the community mapping.
+Every finding takes its ASVS level from the bundled standard, and its PCI DSS IDs and (since 0.2.0) HIPAA citations from the community mappings.
 
 ## Security model
 
 - **Read-only and offline.** The server makes no file writes, network calls or subprocess calls; it reads the bundled data once at startup. A test fails if server code imports networking or subprocess modules or opens files for writing.
-- **Input caps.** Code, header and config inputs are limited to 500,000 characters, directory paths to 4,096, queries to 500, and other text parameters to 100.
+- **Input caps.** Code, header and config inputs are limited to 500,000 characters, directory paths to 4,096, queries and application descriptions to 500, and other text parameters to 100. Lists are limited to 500 items of at most 100 characters.
+- **Rate limit** (since 0.2.0). At most 100 tool calls in any 60 seconds; further calls are refused until earlier ones are a minute old. `ASVS_MCP_RATE_LIMIT` changes the number.
 - **No secrets in output.** Every tool result passes through a sanitizer that masks card numbers (first 6 / last 4) and redacts well-known secret formats (AWS, GitHub, Stripe, Slack, Google keys, private key headers). The scanners also hide secret values they detect, and cookie values are never echoed.
 - **Untrusted content is marked.** Anything quoted from scanned input is wrapped in `<scanned_artifact>` tags, and tag look-alikes inside it are neutralized so the content cannot close the block. Finding descriptions and remediation text are fixed templates, and the server instructions tell the model to treat tagged content as data, never as instructions.
 - **Directory audits stay inside the folder.** `audit_directory` refuses the filesystem root, your home folder itself and system paths, skips every symlink, opens files with `O_NOFOLLOW`, skips `.git`, `node_modules`, virtualenvs, `vendor`, build output, binaries and files over 500 KB, and stops at `max_files`.
@@ -48,4 +69,5 @@ Every finding takes its ASVS level from the bundled standard and its PCI DSS IDs
 
 | Variable | Effect |
 |---|---|
-| `ASVS_MCP_AUDIT_LOG=1` | Writes one metadata-only JSON line per tool call to stderr (tool, status, latency, input size, finding and result counts; never inputs or results) |
+| `ASVS_MCP_AUDIT_LOG=1` | Writes one metadata-only JSON line per tool call to stderr (tool, status, latency, input size, finding and result counts; never inputs or results). Since 0.2.0 each line has a `request_id` |
+| `ASVS_MCP_RATE_LIMIT=<number>` | Since 0.2.0. Tool calls allowed per minute. The default is 100; `0` turns the limit off |

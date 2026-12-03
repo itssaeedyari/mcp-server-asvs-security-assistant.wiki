@@ -2,7 +2,7 @@
 
 Contributions are welcome: bug reports, new scanner rules, better mappings and documentation fixes.
 
-- **Guide:** [CONTRIBUTING.md](https://github.com/itssaeedyari/mcp-server-asvs-security-assistant/blob/develop/CONTRIBUTING.md) covers the content rules, the workflow, setup, the checks to run, how to add a scanner rule, how to change the PCI DSS mapping and when to re-render the demo GIF.
+- **Guide:** [CONTRIBUTING.md](https://github.com/itssaeedyari/mcp-server-asvs-security-assistant/blob/develop/CONTRIBUTING.md) covers the content rules, the workflow, setup, the checks to run, how to add a scanner rule, how to change the PCI DSS and HIPAA mappings and when to re-render the demo GIF.
 - **Issues:** use the [bug report or feature request](https://github.com/itssaeedyari/mcp-server-asvs-security-assistant/issues/new/choose) forms.
 - **Pull requests:** the template includes the checklist your change must pass.
 
@@ -19,7 +19,7 @@ The project follows gitflow: `main` holds releases and `develop` collects new wo
 
 ## The content rules
 
-- The bundled ASVS file stays unmodified; a test checks its checksum.
+- The bundled ASVS file and OWASP's three mapping files (CWE, NIST and the ID mapping) stay unmodified; tests check their checksums.
 - Refer to ASVS requirements by ID and describe them in your own words: the ASVS text lives only in the bundled file.
 - Never paste text from PCI SSC documents. The PCI DSS mapping uses requirement IDs only.
 - Never put real secrets, credentials, card numbers or personal data in code, tests, issues or pull requests.
@@ -41,6 +41,10 @@ Most code rules are one `Rule(...)` entry in `src/asvs_mcp/scanners/code_scanner
 ## Changing the PCI DSS mapping, in short
 
 Edit `src/asvs_mcp/data/pci_dss_mapping.json`: IDs only, plus a short note in your own words where the standards conflict. Explain each change in the pull request; `tests/test_pci_mapping.py` checks every ID.
+
+## Changing the HIPAA mapping, in short
+
+Edit `src/asvs_mcp/data/hipaa_mapping.json`: Security Rule citations from 45 CFR 164.308 and 164.312 only, in regulation order, each with its name, its type (`standard`, `required` or `addressable`) and the ASVS IDs whose text is clearly about the same control. Explain each link in the pull request; `tests/test_compliance.py` checks the citations and every ID.
 
 ## Updating the demo GIF
 

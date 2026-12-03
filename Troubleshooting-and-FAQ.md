@@ -13,6 +13,8 @@
 | `audit_directory`: `directory_path does not exist or cannot be resolved` | Check the path. In Docker, pass the container path (`/workspace`), not the folder's path on your machine. |
 | `audit_directory`: `Refusing to scan ...: it is a system or home root` | Point it at a project folder. The filesystem root, your home folder itself and exact system paths are refused; their subfolders are fine. |
 | `audit_directory` reports `"truncated": true` | Raise `max_files` (up to 1,000) or audit subfolders separately. |
+| `Rate limit reached: 100 tool calls per minute` | Wait for the time the message gives. For long reviews, set `ASVS_MCP_RATE_LIMIT` in the server's `env` to a higher number, or to `0` for no limit (since 0.2.0). |
+| `get_hipaa_mapping` says `No ASVS mapping for this citation` | The citation is outside application security (physical, organizational or privacy obligations) or not mapped. For the Privacy and Breach Notification Rules, use the [privacy compliance assistant](https://github.com/itssaeedyari/mcp-server-privacy-compliance-assistant). |
 | Many findings inside a library you vendor | Libraries that implement cryptography or TLS trigger the rules by design. Audit your own code folders. |
 
 ## FAQ
@@ -35,6 +37,12 @@ The server makes no network calls. Your MCP client, however, sends your prompts 
 **Do I need the PCI DSS compliance assistant?**
 No. Add it if your application handles payment card data; see [Working with PCI DSS](Working-with-PCI-DSS).
 
+**Does full coverage in the gap analysis mean we comply with HIPAA or PCI DSS?**
+No. `get_compliance_gap_analysis` counts the mapped ASVS requirements you report as implemented. The mappings cover application security only and are community work that no auditor has reviewed. Use the result to plan work, not as evidence of compliance.
+
+**Why does a requirement have no CWE or NIST section?**
+The CWE and NIST mappings are OWASP's own, written before ASVS 5.0.0 was final. Requirements that are new in 5.0.0 have none, and the NIST mapping covers only authentication and session requirements. See [How It Works](How-It-Works#mappings).
+
 **Which languages does the code scanner support?**
 Python, JavaScript/TypeScript, Java, PHP, Go, Ruby and C#. Some rules are language-specific; others, such as secrets and TLS verification, apply to every language, including config files.
 
@@ -45,4 +53,4 @@ The tool names and finding fields may still change after the first real-world us
 Not directly: they are exposed as MCP tools.
 
 **Can I reuse the ASVS text from this project?**
-The bundled ASVS file is © OWASP Foundation under CC BY-SA 4.0: credit OWASP, link the license and share changes under the same license. The code is Apache-2.0.
+The bundled ASVS file and OWASP's mapping files are © OWASP Foundation under CC BY-SA 4.0: credit OWASP, link the license and share changes under the same license. The code is Apache-2.0.
